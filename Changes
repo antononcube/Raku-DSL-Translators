@@ -1,5 +1,9 @@
 Revision history for "DSL::Translators"
 
+0.1.2 2026-10-17
+    - Added parser-interpreter for computational integration workflows translation.
+        - "DSL::English::IntegrationWorkflows"
+
 0.1.1 2026-05-01
     - Added Raku actions for Latent Semantic Analysis (LSA) workflows translation.
 
