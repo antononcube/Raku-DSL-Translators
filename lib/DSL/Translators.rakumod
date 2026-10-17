@@ -19,6 +19,7 @@ use DSL::Shared::Utilities::MetaSpecsProcessing;
 use DSL::English::ClassificationWorkflows;
 use DSL::English::DataQueryWorkflows;
 use DSL::English::EpidemiologyModelingWorkflows;
+use DSL::English::IntegrationWorkflows;
 use DSL::English::LatentSemanticAnalysisWorkflows;
 use DSL::English::QuantileRegressionWorkflows;
 use DSL::English::RecommenderWorkflows;
@@ -65,7 +66,8 @@ my %moduleToRakuTarget =
         "DSL::English::LatentSemanticAnalysisWorkflows" => "Raku-LSAMon",
         "DSL::English::SearchEngineQueries" => "Raku-Reshapers",
         "DSL::English::FoodPreparationWorkflows" => "Raku-Ecosystem",
-        "DSL::English::DataAcquisitionWorkflows" => "Raku-Ecosystem";
+        "DSL::English::DataAcquisitionWorkflows" => "Raku-Ecosystem",
+        "DSL::English::IntegrationWorkflows" => "Raku-Ecosystem";
 #        "DSL::English::RecruitingWorkflows" => "Raku-Ecosystem";
 
 my %moduleToWLTarget =
@@ -78,7 +80,8 @@ my %moduleToWLTarget =
         "DSL::English::RecommenderWorkflows" => "WL-SMRMon",
         "DSL::English::SearchEngineQueries" => "WL-SMRMon",
         "DSL::English::FoodPreparationWorkflows" => "WL-Ecosystem",
-        "DSL::English::DataAcquisitionWorkflows" => "WL-Ecosystem";
+        "DSL::English::DataAcquisitionWorkflows" => "WL-Ecosystem",
+        "DSL::English::IntegrationWorkflows" => "WL-System";
 #        "DSL::English::RecruitingWorkflows" => "WL-Ecosystem";
 
 my %moduleToBulgarianTarget =
@@ -129,6 +132,7 @@ my %moduleToDSLGrammar =
         "DSL::English::ClassificationWorkflows" => DSL::English::ClassificationWorkflows::Grammar,
         "DSL::English::DataQueryWorkflows" => DSL::English::DataQueryWorkflows::Grammar,
         "DSL::English::EpidemiologyModelingWorkflows" => DSL::English::EpidemiologyModelingWorkflows::Grammar,
+        "DSL::English::IntegrationWorkflows" => DSL::English::IntegrationWorkflows::Grammar,
         "DSL::English::LatentSemanticAnalysisWorkflows" => DSL::English::LatentSemanticAnalysisWorkflows::Grammar,
         "DSL::English::QuantileRegressionWorkflows" => DSL::English::QuantileRegressionWorkflows::Grammar,
         "DSL::English::RecommenderWorkflows" => DSL::English::RecommenderWorkflows::Grammar,
@@ -145,6 +149,7 @@ my %moduleToDSLFunction =
         "DSL::English::ClassificationWorkflows" => "ToClassificationWorkflowCode",
         "DSL::English::DataQueryWorkflows" => "ToDataQueryWorkflowCode",
         "DSL::English::EpidemiologyModelingWorkflows" => "ToEpidemiologyModelingWorkflowCode",
+        "DSL::English::IntegrationWorkflows" => "ToIntegrationWorkflowCode",
         "DSL::English::LatentSemanticAnalysisWorkflows" => "ToLatentSemanticAnalysisWorkflowCode",
         "DSL::English::QuantileRegressionWorkflows" => "ToQuantileRegressionWorkflowCode",
         "DSL::English::RecommenderWorkflows" => "ToRecommenderWorkflowCode",
@@ -162,6 +167,7 @@ my %englishModuleFunctions =
         "DSL::English::ClassificationWorkflows" => &ToClassificationWorkflowCode,
         "DSL::English::DataQueryWorkflows" => &ToDataQueryWorkflowCode,
         "DSL::English::EpidemiologyModelingWorkflows" => &ToEpidemiologyModelingWorkflowCode,
+        "DSL::English::IntegrationWorkflows" => &ToIntegrationWorkflowCode,
         "DSL::English::LatentSemanticAnalysisWorkflows" => &ToLatentSemanticAnalysisWorkflowCode,
         "DSL::English::QuantileRegressionWorkflows" => &ToQuantileRegressionWorkflowCode,
         "DSL::English::RecommenderWorkflows" => &ToRecommenderWorkflowCode,
@@ -184,6 +190,8 @@ my %moduleToShortcuts =
                 $["DataQuery", "DSL::English::DataQueryWorkflows", "DataWrangling", "DataQueryWorkflows"],
         "DSL::English::EpidemiologyModelingWorkflows" =>
                 $["EpidemiologicModeling", "EpidemiologyModeling", "EpidemiologyModelingWorkflows", "DSL::English::EpidemiologyModelingWorkflows", "ECMMon"],
+        "DSL::English::IntegrationWorkflows" =>
+                $["Integration", "ComputationalIntegration", "IntegrationWorkflows", "DSL::English::IntegrationWorkflows", "NIntegrate"],
         "DSL::English::FoodPreparationWorkflows" =>
                 $["FoodPreparationWorkflows", "FoodPrep", "FoodPreparation", "DSL::English::FoodPreparationWorkflows"],
         "DSL::English::LatentSemanticAnalysisWorkflows" =>
@@ -234,17 +242,21 @@ sub get-dsl-trie-classifier() is export {
 }
 
 my %dslLabelToModule =
-        <Recommendations Classification NeuralNetworkCreation LatentSemanticAnalysis RandomTabularDataset QuantileRegression>
+        <Recommendations Classification NeuralNetworkCreation LatentSemanticAnalysis RandomTabularDataset QuantileRegression Integration>
         Z=>
         <DSL::English::RecommenderWorkflows DSL::English::ClassificationWorkflows
          DSL::English::ClassificationWorkflows DSL::English::LatentSemanticAnalysisWorkflows
-         DSL::English::DataQueryWorkflows DSL::English::QuantileRegressionWorkflows>;
+         DSL::English::DataQueryWorkflows DSL::English::QuantileRegressionWorkflows DSL::English::IntegrationWorkflows>;
 
 my %dslLabelToModule2 =
-        ["RecommenderWorkflows",
-         "ClassificationWorkflows",
-         "LatentSemanticAnalysisWorkflows",
-         "DataQueryWorkflows", "QuantileRegressionWorkflows"].map({ $_ => "DSL::English::$_" });
+        [
+            "RecommenderWorkflows",
+            "ClassificationWorkflows",
+            "LatentSemanticAnalysisWorkflows",
+            "DataQueryWorkflows",
+            "QuantileRegressionWorkflows",
+            "IntegrataionWorkflows"
+        ].map({ $_ => "DSL::English::$_" });
 
 %dslLabelToModule = %dslLabelToModule , %dslLabelToModule2;
 
