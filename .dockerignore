@@ -1,0 +1,9 @@
+# Keep repository metadata, local agent state, and common secret files out of
+# every image build context. Application sources and resources remain included.
+.git
+.agents
+.codex
+.env
+.env.*
+*.key
+*.pem
