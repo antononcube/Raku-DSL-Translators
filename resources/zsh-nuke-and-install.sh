@@ -21,9 +21,9 @@
 #zef install --/test cro
 
 ## Install utility (required) packages
-zef install 'Hash::Merge:ver<2.0.0>'
-zef install silently
-zef install XDG::BaseDirectory
+zef install 'Hash::Merge:ver<2.0.0>' --force-install --/test
+zef install silently --force-install --/test
+zef install XDG::BaseDirectory --force-install --/test
 
 ## Install DSL Raku packages
 zef install https://github.com/antononcube/Raku-Lingua-NumericWordForms.git --force-install --/test
