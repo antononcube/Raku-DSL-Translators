@@ -14,12 +14,19 @@ docker run -d --name dsl-translators \
   --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m \
   --cap-drop ALL --security-opt no-new-privileges:true \
   -p 80:8080 \
+  -e LLM=ChatGPT \
+  -e LLM_MODEL=YOUR_MODEL_NAME \
   -e OPENAI_API_KEY \
   dsl-translators:latest
 ```
 
 Use Docker/DO secret handling for API keys; do not put credentials in build
 arguments, image layers, source files, or the service's `/setup` query API.
+`LLM` and `LLM_MODEL` configure the provider and model at container creation.
+Provide the matching provider credential (for example, `OPENAI_API_KEY`) as a
+runtime secret/environment variable. Changing either requires recreating the
+container; exporting a variable through `docker exec` cannot alter the already
+running Raku process.
 Terminate TLS at a DigitalOcean Load Balancer (or another managed TLS endpoint)
 and forward only the required HTTP traffic to this container. If TLS terminates
 on the Droplet, publish `443:8080` only after adding a TLS server block and
